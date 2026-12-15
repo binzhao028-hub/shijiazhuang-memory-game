@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>石家庄背诵小英雄</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mascot">🏙️</div>
+        <div>
+          <p class="eyebrow">ENGLISH MEMORY GAME</p>
+          <h1>石家庄背诵小英雄</h1>
+        </div>
+      </div>
+      <div class="scoreboard" aria-label="游戏积分">
+        <div class="score-item"><span>⭐</span><strong id="starCount">0</strong></div>
+        <div class="score-item"><span>🔥</span><strong id="streakCount">0</strong></div>
+        <div class="score-item life-score"><span id="lifeHearts">❤❤❤</span></div>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" aria-label="游戏模式">
+      <button class="mode-tab active" data-mode="listen">
+        <span>👂</span><span><strong>跟读训练</strong><small>听一听，读一读</small></span>
+      </button>
+      <button class="mode-tab" data-mode="blank">
+        <span>✏️</span><span><strong>填空闯关</strong><small>选出漏掉的词</small></span>
+      </button>
+      <button class="mode-tab" data-mode="order">
+        <span>🧩</span><span><strong>句子排序</strong><small>还原课文顺序</small></span>
+      </button>
+      <button class="mode-tab" data-mode="recite">
+        <span>🎤</span><span><strong>挑战背诵</strong><small>全部背出来</small></span>
+      </button>
+    </nav>
+
+    <section class="adventure-bar" aria-label="闯关任务">
+      <div class="level-badge">
+        <span id="levelNumber">LV.1</span>
+        <div>
+          <strong id="levelName">单词小见习</strong>
+          <div class="level-track"><div id="levelProgress" class="level-fill"></div></div>
+        </div>
+      </div>
+      <div class="quest-list">
+        <button class="quest-chip" data-quest="listen"><span>👂</span><b>跟读 3句</b><strong id="questListen">0/3</strong></button>
+        <button class="quest-chip" data-quest="blank"><span>✏️</span><b>答对 5题</b><strong id="questBlank">0/5</strong></button>
+        <button class="quest-chip" data-quest="order"><span>🧩</span><b>排序通关</b><strong id="questOrder">0/1</strong></button>
+      </div>
+      <button id="chestButton" class="chest-button" disabled>🎁 宝箱 0/3</button>
+    </section>
+
+    <section id="listen" class="game-panel active">
+      <div class="progress-row">
+        <span id="listenProgressText">第 1 / 14 句</span>
+        <div class="progress-track"><div id="listenProgress" class="progress-fill"></div></div>
+      </div>
+      <article class="sentence-card">
+        <div class="sentence-number" id="sentenceNumber">1</div>
+        <p id="currentSentence">Shijiazhuang is my hometown.</p>
+        <div class="sentence-tools">
+          <button id="listenSpeak" class="round-button play" aria-label="播放句子">🔊</button>
+          <button id="listenSlow" class="soft-button">🐢 慢速朗读</button>
+        </div>
+      </article>
+      <div class="action-row">
+        <button id="listenPrev" class="nav-button">← 上一句</button>
+        <button id="listenNext" class="primary-button">我会了！下一句 →</button>
+      </div>
+    </section>
+
+    <section id="blank" class="game-panel">
+      <div class="progress-row">
+        <span id="blankProgressText">闯关 1 / 14</span>
+        <div class="progress-track"><div id="blankProgress" class="progress-fill"></div></div>
+      </div>
+      <div class="combo-banner" id="comboBanner">连击中：1×</div>
+      <article class="quiz-card">
+        <div class="quiz-tag">找出正确单词</div>
+        <p id="blankSentence" class="blank-sentence"></p>
+        <div id="blankOptions" class="option-grid"></div>
+        <p id="blankFeedback" class="feedback" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section id="order" class="game-panel">
+      <div class="order-heading">
+        <div>
+          <div class="quiz-tag">按课文顺序点击</div>
+          <h2>句子接龙</h2>
+        </div>
+        <div class="order-actions">
+          <div id="orderTimer" class="timer">⏱ 60</div>
+          <button id="orderShuffle" class="soft-button">🔀 重新打乱</button>
+        </div>
+      </div>
+      <p id="orderFeedback" class="feedback" aria-live="polite"></p>
+      <div id="orderSource" class="order-grid"></div>
+      <div class="order-answer">
+        <span>我选的顺序</span>
+        <ol id="orderPicked"></ol>
+      </div>
+      <button id="orderCheck" class="primary-button wide">检查顺序</button>
+    </section>
+
+    <section id="recite" class="game-panel">
+      <article class="recite-card">
+        <div class="quiz-tag">终极挑战</div>
+        <h2>试着完整背诵这篇课文</h2>
+        <div id="reciteText" class="recite-text hidden">
+          <p>Shijiazhuang is my hometown. It's the capital city of Hebei Province. It's in the north of China.</p>
+          <p>Shijiazhuang is a big city now. But many years ago, it was a small village. There were simple houses and narrow streets then. But now there are many tall buildings and shopping malls.</p>
+          <p>The roads are wide and beautiful. Shijiazhuang is famous for Xibaipo Village, Zhaozhou Bridge and Zhengding County.</p>
+          <p>There are many sports parks in the city. I can play ping-pong and basketball with my friends in these parks.</p>
+          <p>This is a nice city! And I love it!</p>
+        </div>
+        <button id="reciteReveal" class="soft-button">👀 查看全文</button>
+        <div class="mic-area">
+          <button id="recordButton" class="mic-button" aria-label="开始朗读">🎤</button>
+          <p id="recordStatus">点击麦克风开始朗读</p>
+        </div>
+        <div id="spokenResult" class="spoken-result"></div>
+        <button id="reciteSpeak" class="soft-button">🔊 老师读一遍</button>
+      </article>
+    </section>
+  </main>
+
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
