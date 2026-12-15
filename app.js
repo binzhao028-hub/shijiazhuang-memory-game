@@ -51,6 +51,7 @@ let questListenCount = Number(localStorage.getItem("questListenCount") || 0);
 let questBlankCount = Number(localStorage.getItem("questBlankCount") || 0);
 let questOrderCount = Number(localStorage.getItem("questOrderCount") || 0);
 let chestClaimed = localStorage.getItem("chestClaimed") === "true";
+let listenUtterance = null;
 
 const starCount = document.querySelector("#starCount");
 const streakCount = document.querySelector("#streakCount");
@@ -118,6 +119,7 @@ document.querySelectorAll(".mode-tab").forEach(tab => {
     document.querySelectorAll(".game-panel").forEach(p => p.classList.remove("active"));
     tab.classList.add("active");
     document.querySelector("#" + tab.dataset.mode).classList.add("active");
+    if (tab.dataset.mode !== "listen") stopListenSpeech();
     if (tab.dataset.mode === "order") startOrderTimer();
     if (tab.dataset.mode !== "order" && orderTimerId) clearInterval(orderTimerId);
   });
@@ -136,6 +138,7 @@ function speak(text, rate = .9) {
     alert("当前浏览器不支持朗读功能，请使用 Chrome 浏览器。");
     return;
   }
+  stopListenSpeech();
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
@@ -144,12 +147,71 @@ function speak(text, rate = .9) {
   speechSynthesis.speak(utterance);
 }
 
-document.querySelector("#listenSpeak").addEventListener("click", () => speak(sentences[listenIndex]));
-document.querySelector("#listenSlow").addEventListener("click", () => speak(sentences[listenIndex], .55));
+const listenPauseButton = document.querySelector("#listenPause");
+
+function updateListenPlaybackControl() {
+  const isActive = Boolean(listenUtterance);
+  const isPaused = isActive && speechSynthesis.paused;
+  listenPauseButton.disabled = !isActive;
+  listenPauseButton.textContent = isPaused ? "▶ 继续" : "⏸ 暂停";
+  listenPauseButton.setAttribute("aria-label", isPaused ? "继续朗读" : "暂停朗读");
+}
+
+function stopListenSpeech() {
+  if (!listenUtterance) return;
+  listenUtterance = null;
+  speechSynthesis.cancel();
+  updateListenPlaybackControl();
+}
+
+function speakListen(rate = .9) {
+  if (!("speechSynthesis" in window)) {
+    alert("当前浏览器不支持朗读功能，请使用 Chrome 浏览器。");
+    return;
+  }
+  stopListenSpeech();
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(sentences[listenIndex]);
+  utterance.lang = "en-US";
+  utterance.rate = rate;
+  utterance.pitch = 1.05;
+  listenUtterance = utterance;
+  utterance.onend = () => {
+    if (listenUtterance === utterance) {
+      listenUtterance = null;
+      updateListenPlaybackControl();
+    }
+  };
+  utterance.onerror = () => {
+    if (listenUtterance === utterance) {
+      listenUtterance = null;
+      updateListenPlaybackControl();
+    }
+  };
+  speechSynthesis.speak(utterance);
+  updateListenPlaybackControl();
+}
+
+document.querySelector("#listenSpeak").addEventListener("click", () => speakListen());
+document.querySelector("#listenSlow").addEventListener("click", () => speakListen(.55));
+listenPauseButton.addEventListener("click", () => {
+  if (!listenUtterance) return;
+  if (speechSynthesis.paused) {
+    speechSynthesis.resume();
+  } else {
+    speechSynthesis.pause();
+  }
+  updateListenPlaybackControl();
+});
 document.querySelector("#listenPrev").addEventListener("click", () => {
-  if (listenIndex > 0) { listenIndex--; updateListen(); }
+  if (listenIndex > 0) {
+    stopListenSpeech();
+    listenIndex--;
+    updateListen();
+  }
 });
 document.querySelector("#listenNext").addEventListener("click", () => {
+  stopListenSpeech();
   streak++;
   questListenCount = Math.min(3, questListenCount + 1);
   if (streak > 0 && streak % 5 === 0) {

@@ -79,6 +79,7 @@ h1 { margin: 0; font-size: clamp(24px, 3vw, 36px); letter-spacing: -1px; }
 .round-button.play { color: #fff; background: var(--blue); }
 .soft-button, .nav-button, .primary-button { border-radius: 15px; border: 0; font-weight: 900; transition: .18s ease; }
 .soft-button { min-height: 46px; padding: 0 16px; background: #edf1ff; }
+.soft-button:disabled { opacity: .48; cursor: not-allowed; transform: none; }
 .nav-button { min-height: 50px; padding: 0 18px; background: #f1f3f8; }
 .primary-button { min-height: 50px; padding: 0 22px; color: #fff; background: var(--blue); box-shadow: 0 8px 16px rgba(91,124,246,.18); }
 .primary-button:hover, .mode-tab:hover, .soft-button:hover, .nav-button:hover { transform: translateY(-2px); }
